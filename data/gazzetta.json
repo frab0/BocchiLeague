@@ -1,5 +1,96 @@
 [
  {
+  "stagione": "26-27",
+  "giornata": 11,
+  "data": "2026-12-02",
+  "titolo": "Pistolero, quattro sconfitte di fila: mai successo in carriera",
+  "sommario": "Pistolero cade per la quarta volta di fila e si fa superare da Nico Pus. Thuram e Soulè tengono la Roggerdam in vetta, l'OverPerformers resta a un punto. Il Betlemme fa quattro gol e perde lo stesso.",
+  "pezzi": [
+   {
+    "partita": 0,
+    "titolo": "Kefir, tre vittorie di fila",
+    "testo": [
+     "Il Kefir batte il Franciscum 3-0, 76,5 a 65,5: rigore di Krstovic, gol e assist di Malen, e Provedel che entra dalla panchina e chiude la porta. Terza vittoria di fila e sorpasso: Nico Pus è quarto, a due punti da quel terzo posto che dice ancora lontano.",
+     "Per Pistolero quarta sconfitta di fila e zero gol per mezzo punto. La colpa, dice, è delle macumbe di altri mister. Il rodaggio, intanto, continua."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "Nico Pus",
+      "ruolo": "Su Martinez titolare",
+      "testo": "Provedel è arrogante: dice che la patate e salsiccia è più buona della salame piccante.",
+      "dopo": 0
+     },
+     {
+      "mister": "Pistolero",
+      "testo": "In tanti anni di onorata carriera non era mai successo di subire 4 sconfitte di fila.",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 1,
+    "titolo": "OverPerformers, Nico Paz tiene la scia",
+    "testo": [
+     "L'OverPerformers batte il CortoMuso 2-0, 73 a 65,5. Nico Paz fa gol e assist, Lautaro il resto, e il rigore sbagliato da Kessiè non pesa: gpepss lo mette sul conto delle macumbe di frab. Secondo posto, a un punto dalla vetta.",
+     "frab aveva detto zero chance ed è stato di parola: Vicario 2,5, Kolo Muani espulso, zero gol per mezzo punto. Resta terzo, ma il Kefir è a due punti."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "gpepss",
+      "ruolo": "Su Nico Paz",
+      "testo": "Pura fortuna, un caso isolato che non ricapiterà più.",
+      "dopo": 0
+     },
+     {
+      "mister": "frab",
+      "ruolo": "Su Vicario",
+      "testo": "Bravo, mi hai dato un nuovo spunto su cui lamentarmi.",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 2,
+    "titolo": "Roggerdam, la vetta passa da Thuram e Soulè",
+    "testo": [
+     "Dieci gol in una partita e vince la Roggerdam, 6-4, 87,5 a 78: doppietta di Thuram, doppietta di Soulè e rigore di Rabiot. Nono risultato utile di fila e vetta difesa di un punto. Pellegrino resta in panchina: giocherà, parola di simobers, solo se muoiono tutti gli altri.",
+     "Il Betlemme fa 78, segna quattro gol con la doppietta di Douvikas e perde lo stesso. Sesta giornata senza vincere, ultimo posto. Il commento di Yara è uno solo."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "simobers",
+      "testo": "È tutta la rosa che sta funzionando: possiamo giocarcela con tutti.",
+      "dopo": 0
+     },
+     {
+      "mister": "Yara Gambirasio",
+      "testo": "Crepate tutti.",
+      "dopo": 1
+     }
+    ]
+   }
+  ],
+  "top": {
+   "squadra": "SPARA ROGGERDAM",
+   "valore": 87.5,
+   "nota": "Thuram e Soulè, doppietta a testa"
+  },
+  "flop": {
+   "squadra": "Franciscum FC",
+   "valore": 65.5,
+   "nota": "Zero gol per mezzo punto. Il rodaggio continua"
+  },
+  "mago": {
+   "indovinati": 2,
+   "totali": 3,
+   "nota": "Presi Kefir e Roggerdam. Sul pareggino del CortoMuso ci aveva visto meglio frab."
+  },
+  "chiusura": {
+   "titolo": "Nel prossimo numero · G12",
+   "testo": "Roggerdam contro OverPerformers: prima contro seconda, separate da un punto. Franciscum contro Betlemme: chi perde è ultimo. CortoMuso contro Kefir per il terzo posto, due punti di distanza. Per qualcuno, le macumbe non basteranno più."
+  }
+ },
+ {
   "tipo": "pronostici",
   "stagione": "26-27",
   "giornata": 11,
