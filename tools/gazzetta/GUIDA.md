@@ -78,8 +78,8 @@ squadra di fantacalcio non può avere: sedute tattiche, ritiri anticipati, allen
 telefonate con lo staff medico. Sembrano cronaca sportiva normale, ma sono impossibili: è lì che sta la battuta.
 
 Nella cronaca, al posto dei pronostici azzeccati, si può mettere `"ottimo"`: come sarebbero finite le partite se ogni
-squadra avesse schierato la formazione migliore possibile tra i giocatori con voto (stesse regole del regolamento,
-modificatore compreso). Formato `{"partite": [{"partita": 0, "gc": 4, "gt": 1, "pc": 79, "pt": 67.5}, …], "nota": "…"}`.
+squadra, con lo stesso modulo schierato, avesse fatto giocare i panchinari che hanno preso più dei titolari
+(per ogni ruolo i migliori fantavoti, modificatore ricalcolato). Formato `{"partite": [{"partita": 0, "gc": 4, "gt": 1, "pc": 79, "pt": 67.5}, …], "nota": "…"}`.
 Se c'è `ottimo`, il riquadro dei pronostici azzeccati non compare.
 
 Nella cronaca della stessa giornata si aggiunge `"mago": {"indovinati": 2, "totali": 5, "nota": "…"}`
