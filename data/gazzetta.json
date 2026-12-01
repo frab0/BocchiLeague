@@ -3,8 +3,8 @@
   "stagione": "26-27",
   "giornata": 11,
   "data": "2026-12-02",
-  "titolo": "Pistolero, quattro sconfitte di fila: mai successo in carriera",
-  "sommario": "Pistolero cade per la quarta volta di fila e si fa superare da Nico Pus. Thuram e Soulè tengono la Roggerdam in vetta, l'OverPerformers resta a un punto. Il Betlemme fa quattro gol e perde lo stesso.",
+  "titolo": "\"Crepate tutti\"",
+  "sommario": "Lo dice Yara dopo sei giornate senza vincere: 16 gol fatti, 26 presi. Thuram e Soulè tengono la Roggerdam in vetta, l'OverPerformers resta a un punto e Pistolero perde la quarta di fila.",
   "pezzi": [
    {
     "partita": 0,
@@ -54,18 +54,13 @@
     "titolo": "Roggerdam, la vetta passa da Thuram e Soulè",
     "testo": [
      "Dieci gol in una partita e vince la Roggerdam, 6-4, 87,5 a 78: doppietta di Thuram, doppietta di Soulè e rigore di Rabiot. Nono risultato utile di fila e vetta difesa di un punto. Pellegrino resta in panchina: giocherà, parola di simobers, solo se muoiono tutti gli altri.",
-     "Il Betlemme fa 78, segna quattro gol con la doppietta di Douvikas e perde lo stesso. Sesta giornata senza vincere, ultimo posto. Il commento di Yara è uno solo."
+     "Il Betlemme fa 78, segna quattro gol con la doppietta di Douvikas e perde lo stesso. Sei giornate senza vincere, 16 gol fatti e 26 presi, ultimo posto. Il commento di Yara è nel titolo."
     ],
     "dichiarazioni": [
      {
       "mister": "simobers",
       "testo": "È tutta la rosa che sta funzionando: possiamo giocarcela con tutti.",
       "dopo": 0
-     },
-     {
-      "mister": "Yara Gambirasio",
-      "testo": "Crepate tutti.",
-      "dopo": 1
      }
     ]
    }
