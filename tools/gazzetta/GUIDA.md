@@ -77,6 +77,11 @@ Solo notizie vere e recenti, con il nome come compare nella rosa. Pesano anche s
 squadra di fantacalcio non può avere: sedute tattiche, ritiri anticipati, allenamenti a porte chiuse, partitelle,
 telefonate con lo staff medico. Sembrano cronaca sportiva normale, ma sono impossibili: è lì che sta la battuta.
 
+Nella cronaca, al posto dei pronostici azzeccati, si può mettere `"ottimo"`: come sarebbero finite le partite se ogni
+squadra avesse schierato la formazione migliore possibile tra i giocatori con voto (stesse regole del regolamento,
+modificatore compreso). Formato `{"partite": [{"partita": 0, "gc": 4, "gt": 1, "pc": 79, "pt": 67.5}, …], "nota": "…"}`.
+Se c'è `ottimo`, il riquadro dei pronostici azzeccati non compare.
+
 Nella cronaca della stessa giornata si aggiunge `"mago": {"indovinati": 2, "totali": 5, "nota": "…"}`
 (sul sito compare come "Pronostici azzeccati"): quanti pronostici sono stati presi (i 3 risultati 1X2, la vetta
 e la follia) e una battuta. Se sono sbagliati, la Gazzetta prende in giro anche se stessa, sempre senza dirlo apertamente.

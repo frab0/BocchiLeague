@@ -75,14 +75,35 @@
    "valore": 65.5,
    "nota": "Zero gol per mezzo punto. Il rodaggio continua"
   },
-  "mago": {
-   "indovinati": 2,
-   "totali": 3,
-   "nota": "Presi Kefir e Roggerdam. Sul pareggino del CortoMuso ci aveva visto meglio frab."
-  },
   "chiusura": {
    "titolo": "Nel prossimo numero · G12",
    "testo": "Roggerdam contro OverPerformers: prima contro seconda, separate da un punto. Franciscum contro Betlemme: chi perde è ultimo. CortoMuso contro Kefir per il terzo posto, due punti di distanza. Per qualcuno, le macumbe non basteranno più."
+  },
+  "ottimo": {
+   "partite": [
+    {
+     "partita": 0,
+     "gc": 4,
+     "gt": 1,
+     "pc": 79,
+     "pt": 67.5
+    },
+    {
+     "partita": 1,
+     "gc": 6,
+     "gt": 3,
+     "pc": 89.5,
+     "pt": 74.5
+    },
+    {
+     "partita": 2,
+     "gc": 4,
+     "gt": 6,
+     "pc": 80,
+     "pt": 88.5
+    }
+   ],
+   "nota": "gpepss lascia in panchina 16,5 punti: con la formazione giusta il 2-0 diventava 6-3. Il Betlemme invece perde 4-6 anche così."
   }
  },
  {
