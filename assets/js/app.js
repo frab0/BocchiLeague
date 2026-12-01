@@ -90,15 +90,15 @@ const chipsStagione = (attiva, base, soloDati) => `<div class="chips" role="tabl
   .filter(id => !soloDati || S[id].haDati || id === CFG.stagioneCorrente)
   .map(id => `<a class="chip${id === attiva ? ' on' : ''}" href="#${base}-${id}" role="tab" aria-selected="${id === attiva}">${lbl(id)}</a>`).join('')}</div>`;
 
-function matchCard(st, g, p, i, apribile) {
+function matchCard(st, g, p, i, apribile, nomi) {
   const pc = g.punteggi[p.casa], pt = g.punteggi[p.trasferta];
   const lc = p.gc < p.gt, lt = p.gt < p.gc;
   return `<article class="match" data-i="${i}">
     <button type="button" ${apribile ? 'aria-expanded="false"' : 'tabindex="-1" style="cursor:default"'} aria-label="${esc(p.casa)} ${p.gc}, ${esc(p.trasferta)} ${p.gt}">
-      <span class="sb"><span class="s${lc ? ' l' : ''}">${badge(p.casa, st.id, 30)}<b>${esc(sigla(p.casa))}</b><small>${fp(pc)}</small></span>
+      <span class="sb${nomi ? ' full res' : ''}"><span class="s${lc ? ' l' : ''}">${badge(p.casa, st.id, 30)}<b>${esc(nomi ? p.casa : sigla(p.casa))}</b><small>${fp(pc)}</small></span>
       <span class="x"><span class="${lc ? 'l' : ''}">${p.gc}</span><i>–</i><span class="${lt ? 'l' : ''}">${p.gt}</span></span>
-      <span class="s r${lt ? ' l' : ''}">${badge(p.trasferta, st.id, 30)}<b>${esc(sigla(p.trasferta))}</b><small>${fp(pt)}</small></span></span>
-      <span class="names"><span>${esc(p.casa)}</span><span>${esc(p.trasferta)}</span></span>
+      <span class="s r${lt ? ' l' : ''}">${badge(p.trasferta, st.id, 30)}<b>${esc(nomi ? p.trasferta : sigla(p.trasferta))}</b><small>${fp(pt)}</small></span></span>
+      ${nomi ? '' : `<span class="names"><span>${esc(p.casa)}</span><span>${esc(p.trasferta)}</span></span>`}
     </button>${apribile ? '<span class="more">Tocca per le formazioni</span>' : ''}
   </article>`;
 }
@@ -469,7 +469,7 @@ function articolo(a) {
     <p class="lead">${esc(a.sommario)}</p>
     <span class="by">Redazione federale · ${data(a.data)}</span>
     ${a.pezzi.map(z => `<section class="section">
-      ${g ? matchCard(st, g, g.partite[z.partita], z.partita, false) : ''}
+      ${g ? matchCard(st, g, g.partite[z.partita], z.partita, false, true) : ''}
       <h2>${esc(z.titolo)}</h2>
       ${pezzoConCitazioni(z)}
     </section>`).join('')}
