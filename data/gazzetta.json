@@ -4,25 +4,25 @@
   "giornata": 11,
   "data": "2026-12-02",
   "titolo": "\"Crepate tutti\"",
-  "sommario": "Lo dice Yara dopo sei giornate senza vincere: 16 gol fatti, 26 presi. Thuram e Soulè tengono la Roggerdam in vetta, l'OverPerformers resta a un punto e Pistolero perde la quarta di fila.",
+  "sommario": "Lo dice Yara dopo sei giornate senza vincere: 16 gol fatti, 26 presi, e solo figuracce. Thuram e Soulè tengono la Roggerdam in vetta, l'OverPerformers resta a un punto e Pistolero perde la quarta di fila.",
   "pezzi": [
    {
     "partita": 0,
     "titolo": "Kefir, tre vittorie di fila",
     "testo": [
      "Il Kefir batte il Franciscum 3-0, 76,5 a 65,5: rigore di Krstovic, gol e assist di Malen, e Provedel che entra dalla panchina e chiude la porta. Terza vittoria di fila e sorpasso: Nico Pus è quarto, a due punti da quel terzo posto che dice ancora lontano.",
-     "Per Pistolero quarta sconfitta di fila e zero gol per mezzo punto. La colpa, dice, è delle macumbe di altri mister. Il rodaggio, intanto, continua."
+     "Per Pistolero quarta sconfitta di fila e zero gol per mezzo punto. La colpa, dice, è delle macumbe di altri mister. «Dybala e Berardi sono appena rientrati e faranno sicuramente meglio», assicura. «Sono fiducioso sia di loro tre che di tutta la squadra.»"
     ],
     "dichiarazioni": [
      {
       "mister": "Nico Pus",
       "ruolo": "Su Martinez titolare",
-      "testo": "Provedel è arrogante: dice che la patate e salsiccia è più buona della salame piccante.",
+      "testo": "Provedel è arrogante: dice che la patate e salsiccia è più buona della salame piccante. Io penso che dipende, rispondo così sulla sua titolarità.",
       "dopo": 0
      },
      {
       "mister": "Pistolero",
-      "testo": "In tanti anni di onorata carriera non era mai successo di subire 4 sconfitte di fila.",
+      "testo": "In tanti anni di onorata carriera non era mai successo di subire 4 sconfitte di fila. È una stagione difficile e ci sarà da soffrire. Le macumbe che da anni ci arrivano da altri mister ci stanno colpendo tutte ora. L'obiettivo è non arrivare con le ossa rotte a febbraio. La stagione è lunga.",
       "dopo": 1
      }
     ]
@@ -43,8 +43,8 @@
      },
      {
       "mister": "frab",
-      "ruolo": "Su Vicario",
-      "testo": "Bravo, mi hai dato un nuovo spunto su cui lamentarmi.",
+      "ruolo": "Su Kolo Muani",
+      "testo": "Assolutamente no, non ho chiesto niente: credo semplicemente che sia stata la legge della Jungla, come dicono Buzzo e Zaniolo.",
       "dopo": 1
      }
     ]
@@ -53,13 +53,14 @@
     "partita": 2,
     "titolo": "Roggerdam, la vetta passa da Thuram e Soulè",
     "testo": [
-     "Dieci gol in una partita e vince la Roggerdam, 6-4, 87,5 a 78: doppietta di Thuram, doppietta di Soulè e rigore di Rabiot. Nono risultato utile di fila e vetta difesa di un punto. Pellegrino resta in panchina: giocherà, parola di simobers, solo se muoiono tutti gli altri.",
+     "Dieci gol in una partita e vince la Roggerdam, 6-4, 87,5 a 78: doppietta di Thuram, doppietta di Soulè e rigore di Rabiot. Nono risultato utile di fila e vetta difesa di un punto. Per simobers «Thuram e Rabiot sono due tasselli fondamentali perché finora hanno portato bonus costanti, ma per arrivare in vetta e restarci non bastano 2 giocatori. In questo momento è tutta la rosa che sta funzionando, se si continua così possiamo giocarcela con tutti.»",
      "Il Betlemme fa 78, segna quattro gol con la doppietta di Douvikas e perde lo stesso. Sei giornate senza vincere, 16 gol fatti e 26 presi, ultimo posto. Il commento di Yara è nel titolo."
     ],
     "dichiarazioni": [
      {
       "mister": "simobers",
-      "testo": "È tutta la rosa che sta funzionando: possiamo giocarcela con tutti.",
+      "ruolo": "Su Pellegrino",
+      "testo": "Pellegrino resterà in panca finché giocherà in quella squadra di merda quale la Fiorentina, è stato acquistato esclusivamente perché erano finiti i soldi. Se muoiono tutti gli altri verrà schierato, al momento è molto indietro nelle gerarchie. Squadra che vince non si cambia!",
       "dopo": 0
      }
     ]
@@ -77,7 +78,7 @@
   },
   "chiusura": {
    "titolo": "Nel prossimo numero · G12",
-   "testo": "Roggerdam contro OverPerformers: prima contro seconda, separate da un punto. Franciscum contro Betlemme: chi perde è ultimo. CortoMuso contro Kefir per il terzo posto, due punti di distanza. Per qualcuno, le macumbe non basteranno più."
+   "testo": "Roggerdam contro OverPerformers: prima contro seconda, separate da un punto. Franciscum contro Betlemme: chi perde è ultimo. CortoMuso contro Kefir per il terzo posto, due punti di distanza. Per qualcuno, le macumbe non basteranno più: sono tutti scontri diretti che possono dare chiari messaggi ai tifosi."
   },
   "ottimo": {
    "partite": [
@@ -103,7 +104,7 @@
      "pt": 88.5
     }
    ],
-   "nota": "gpepss in panchina aveva Castro, Diouf e Muric: 12,5 punti lasciati lì, e il 2-0 diventava 5-2. Il Betlemme invece perde 4-6 anche così."
+   "nota": "gpepss in panchina aveva Castro, Diouf e Muric: 12,5 punti lasciati lì, e il 2-0 diventava 5-2. Il Betlemme invece perde 4-6 anche così, è un caso perso."
   }
  },
  {
