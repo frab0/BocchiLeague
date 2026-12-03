@@ -13,8 +13,6 @@ jobs:
     steps:
       - name: Scarica i file aggiornati
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
 
       - name: Invia notifica su Telegram
         env:
@@ -26,15 +24,6 @@ jobs:
             exit 0
           fi
 
-          # Estrae solo le righe nuove aggiunte rispetto al commit precedente
-          NUOVE_RIGHE=$(git diff HEAD~1 HEAD -- "domande_ricevute.txt" 2>/dev/null | grep '^+' | grep -v '^+++' | sed 's/^+//' || true)
-
-          if [ -z "$(echo "$NUOVE_RIGHE" | tr -d '[:space:]')" ]; then
-            NUOVE_RIGHE=$(cat "domande_ricevute.txt")
-          fi
-
-          MESSAGGIO=$(printf "📩 Nuova domanda ricevuta:\n\n%s" "$NUOVE_RIGHE")
-
           curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
             -d "chat_id=$TELEGRAM_CHAT_ID" \
-            --data-urlencode "text=$MESSAGGIO"
+            --data-urlencode "text=📩 Nuova domanda ricevuta"
