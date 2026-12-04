@@ -132,7 +132,7 @@ const isPre = a => a.tipo === 'pronostici';
 const linkArt = a => `#gazzetta-${a.stagione}-${a.giornata}${isPre(a) ? '-pronostici' : ''}`;
 const tagArt = a => isPre(a) ? '<span class="tag pre">Pronostici</span>' : '<span class="tag post">Cronaca</span>';
 const issueCom = c => `<a class="issue com" href="#comunicato-${c.id}"><span class="n"><img src="assets/img/logo.jpg" alt=""></span><span><small><span class="tag com">Comunicato</span>${data(c.data)}</small><h3>${esc(c.titolo)}</h3></span></a>`;
-const issueArt = (a, sotto) => `<a class="issue${isPre(a) ? ' pre' : ''}" href="${linkArt(a)}"><span class="n">${a.giornata}</span><span><small>${tagArt(a)}${sotto}</small><h3>${esc(a.titolo)}</h3></span></a>`;
+const issueArt = (a, sotto) => `<a class="issue${isPre(a) ? ' pre' : ' cro'}" href="${linkArt(a)}"><span class="n">${a.giornata}</span><span><small>${tagArt(a)}${sotto}</small><h3>${esc(a.titolo)}</h3></span></a>`;
 const navBtn = (sid, n, t) => n != null ? `<a class="btn" href="#giornate-${sid}-${n}">${t}</a>` : `<span class="btn" aria-disabled="true">${t}</span>`;
 const totale = id => CFG.totaleGiornate?.[id] ?? 38;
 
@@ -469,8 +469,14 @@ V.gazzetta = async (sid, n) => {
     ...gaz.map((a, i) => ({ d: a.data, k: i, html: issueArt(a, `G${a.giornata} · ${lbl(a.stagione)} · ${data(a.data)}`) })),
     ...bol.map((c, i) => ({ d: c.data, k: 1000 + i, html: issueCom(c) }))
   ].sort((x, y) => (y.d || '').localeCompare(x.d || '') || x.k - y.k);
-  return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Prima di ogni giornata i pronostici, dopo il racconto: risultati, sorpassi, record e le parole dei Mister. In mezzo, i comunicati della Presidenza.</p></div>${botLega()}
-    <div style="display:grid;gap:8px;max-width:760px">${voci.map(v => v.html).join('')}</div></div>`;
+  return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Tutto quello che esce sulla lega, dal più recente.</p></div>${botLega()}
+    <div class="legenda" role="group" aria-label="Filtra per tipo">
+      <button type="button" data-filtro="cro"><span class="tag post">Cronaca</span><small>Dopo la giornata: risultati, voti, sorpassi e le parole dei Mister.</small></button>
+      <button type="button" data-filtro="pre"><span class="tag pre">Pronostici</span><small>Prima della giornata: le previsioni della redazione e le promesse dei Mister.</small></button>
+      <button type="button" data-filtro="com"><span class="tag com">Comunicato</span><small>Gli atti ufficiali della Presidenza: decisioni, sentenze, indagini.</small></button>
+      <p class="mute">Tocca un tipo per vedere solo quello, toccalo di nuovo per vederli tutti.</p>
+    </div>
+    <div class="albo" style="display:grid;gap:8px;max-width:760px">${voci.map(v => v.html).join('')}</div></div>`;
 };
 function articolo(a) {
   const st = S[a.stagione], g = st.giornate.find(x => x.n === a.giornata);
@@ -605,6 +611,13 @@ $app.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go;
   const sh = e.target.closest('[data-share]');
   if (sh) condividi(sh.dataset.share, sh.dataset.nome);
+  const f = e.target.closest('[data-filtro]');
+  if (f) {
+    const albo = $app.querySelector('.albo'), nuovo = albo.dataset.f === f.dataset.filtro ? '' : f.dataset.filtro;
+    albo.dataset.f = nuovo;
+    $app.querySelectorAll('[data-filtro]').forEach(x => x.classList.toggle('on', x.dataset.filtro === nuovo));
+    $app.querySelector('.legenda').classList.toggle('attivo', !!nuovo);
+  }
   const j = e.target.closest('[data-jump]'); if (j) document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
