@@ -455,8 +455,14 @@ V.gazzetta = async (sid, n) => {
     const a = gaz.find(x => x.stagione === sid && x.giornata === +num && isPre(x) === (tipo === 'pronostici'));
     if (a) return isPre(a) ? pronostici(a) : articolo(a);
   }
-  return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Prima di ogni giornata i pronostici, dopo il racconto: risultati, sorpassi, record e le parole dei Mister.</p></div>${botLega()}
-    <div style="display:grid;gap:8px;max-width:760px">${gaz.map(a => issueArt(a, `Giornata ${a.giornata} · ${lbl(a.stagione)} · ${data(a.data)}`)).join('')}</div></div>`;
+  // Articoli e comunicati della Presidenza insieme, dal più recente.
+  const bol = await load('bollettino');
+  const voci = [
+    ...gaz.map((a, i) => ({ d: a.data, k: i, html: issueArt(a, `Giornata ${a.giornata} · ${lbl(a.stagione)} · ${data(a.data)}`) })),
+    ...bol.map((c, i) => ({ d: c.data, k: 1000 + i, html: `<div class="albo-decree">${decreto(c, false)}</div>` }))
+  ].sort((x, y) => (y.d || '').localeCompare(x.d || '') || x.k - y.k);
+  return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Prima di ogni giornata i pronostici, dopo il racconto: risultati, sorpassi, record e le parole dei Mister. In mezzo, i comunicati della Presidenza.</p></div>${botLega()}
+    <div style="display:grid;gap:8px;max-width:760px">${voci.map(v => v.html).join('')}</div></div>`;
 };
 function articolo(a) {
   const st = S[a.stagione], g = st.giornate.find(x => x.n === a.giornata);
