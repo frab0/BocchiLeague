@@ -1,5 +1,118 @@
 [
  {
+  "tipo": "pronostici",
+  "stagione": "26-27",
+  "giornata": 12,
+  "data": "2026-12-04",
+  "titolo": "\"Ultimi lunedì? Non bisognerà fare una tragedia\"",
+  "sommario": "Pistolero si prepara all'ultimo posto come a una gita fuori porta. In vetta va in scena la partita più strana dell'anno: simobers dà vincente gpepss, gpepss dà vincente simobers. E frab e Nico Pus fanno a gara a chi parte più sconfitto.",
+  "pezzi": [
+   {
+    "partita": 0,
+    "pronostico": "2-2",
+    "titolo": "Roggerdam, la capolista che vuole perdere",
+    "testo": [
+     "Primo contro secondo, un punto di distanza, e nessuno dei due vuole vincere. simobers, nove risultati utili di fila, giura che la vetta cambierà padrone. Senza Ostigard e con De Bruyne in dubbio, si aggrappa a Ramos: 5,95 di media, titolare perché gli altri sono peggio. Un'investitura che sembra una lettera di licenziamento.",
+     "gpepss ha miglior attacco e miglior difesa, ed è secondo: colpa del \"fattore culo\", dice. Varela, sette gol in sette, l'ha preso quando nemmeno sua madre sapeva che giocava a calcio, ma contro la Roggerdam non potrà nulla. Tre vittorie in diciassette sfide con simobers: almeno sul pessimismo, gpepss è credibile."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "simobers",
+      "testo": "Gli Overperformers hanno già la vittoria in tasca: la vetta cambierà padrone.",
+      "dopo": 0
+     },
+     {
+      "mister": "gpepss",
+      "testo": "Contro Bers non c'è storia: sconfitta sonora.",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 1,
+    "pronostico": "1-2",
+    "titolo": "Franciscum, prove generali di ultimo posto",
+    "testo": [
+     "Un gol nelle ultime quattro, tutte perse, e ora si ferma anche Calhanoglu. Pistolero risponde con impegno e studio, e avverte che l'ultimo posto non sarà una tragedia: la classifica si guarda a maggio. Speriamo che a maggio resti qualcosa da guardare. In porta, Svilar e Skorupski si sfidano in Bologna-Roma: anche il calendario ha smesso di tifare Franciscum.",
+     "Il Betlemme non vince da sei giornate e contro Pistolero ha vinto due volte in diciassette. Yara giura che il gioco c'è, e anche i gol: manca solo metterli dentro, dettaglio trascurabile. Unica speranza Raimondo, sei gol in otto. Se non batti nemmeno chi non segna più, il fantacalcio è davvero sopravvalutato."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "Pistolero",
+      "testo": "Se finissimo ultimi non sarà una tragedia: la classifica la guarderemo a maggio.",
+      "dopo": 0
+     },
+     {
+      "mister": "Yara Gambirasio",
+      "testo": "Dobbiamo rialzarci: il gioco c'è e anche i gol, bisogna concretizzare.",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 2,
+    "pronostico": "1-2",
+    "titolo": "CortoMuso, il funerale prima della partita",
+    "testo": [
+     "Il CortoMuso non vince da tre giornate e perde Kolo Muani, squalificato per due turni dopo la scazzottata. frab si presenta a pezzi e chiama miracolo anche il pareggio. Settimana scorsa partiva sconfitto, e ha perso; stavolta è già al rinfresco. Formazione segreta: forse per non spaventare i suoi.",
+     "Il Kefir arriva con tre vittorie di fila e 13 gol, ma Nico Pus piange infortuni e firma per il pari. Vasquez, zero bonus in sette presenze, ora gioca per rispetto: al Kefir il posto da titolare si eredita. Due mister che chiedono il pareggio: uno mente, e ha tre vittorie di fila."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "frab",
+      "testo": "Lui è in un grande momento, io sono a pezzi: un pareggio sarebbe un miracolo.",
+      "dopo": 0
+     },
+     {
+      "mister": "Nico Pus",
+      "testo": "Ho fiducia nei ragazzi, ma la vedo dura: proviamo a strappare un pareggio al presidente.",
+      "dopo": 1
+     }
+    ]
+   }
+  ],
+  "rubriche": {},
+  "chiusura": {
+   "titolo": "Appuntamento al dopo-partita",
+   "testo": "Si comincia stasera con Bologna-Roma, si chiude lunedì con Fiorentina-Cagliari. Martedì mattina la cronaca."
+  },
+  "precedenti": [
+   {
+    "partita": 0,
+    "vc": 12,
+    "n": 2,
+    "vt": 3,
+    "gol": "46-27",
+    "note": [
+     "simobers è l'incubo di gpepss: 12 vittorie su 17, e nel 2025/26 sette sfide senza mai perdere.",
+     "Ma quest'anno, in casa Roggerdam, ha vinto gpepss: 4-2 alla seconda giornata."
+    ]
+   },
+   {
+    "partita": 1,
+    "vc": 11,
+    "n": 4,
+    "vt": 2,
+    "gol": "51-24",
+    "note": [
+     "In casa del Franciscum il Betlemme non ha mai vinto: nove partite, sette sconfitte e due pareggi.",
+     "E i ricordi fanno male: 7-1 nel 2024/25 e 6-0 nel 2025/26."
+    ]
+   },
+   {
+    "partita": 2,
+    "vc": 12,
+    "n": 3,
+    "vt": 2,
+    "gol": "37-27",
+    "note": [
+     "Nico Pus ha battuto frab solo due volte in 17 partite, ma sempre in casa del CortoMuso: 3-0 nel 2024/25 e 4-0 nel 2025/26.",
+     "E stavolta si gioca proprio lì."
+    ]
+   }
+  ]
+ },
+ {
   "stagione": "26-27",
   "giornata": 11,
   "data": "2026-12-02",

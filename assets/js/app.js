@@ -285,7 +285,7 @@ V.giornate = async (sid, n) => {
     <div class="head"><h2>Giornata ${g.n}</h2><p>Stagione ${lbl(sid)}${g.serieA ? ` · ${g.serieA}ª di Serie A` : ''}</p></div>
     ${chipsStagione(sid, 'giornate')}
     ${chipsGiornate(st, g.n)}
-    ${arts.map(a => issueArt(a, 'La Gazzetta Bocchi League')).join('')}
+    ${arts.map(a => issueArt(a, 'La Gazzetta di Pos')).join('')}
     <section class="section"><div class="matches" id="partite">${g.partite.map((p, k) => matchCard(st, g, p, k, form)).join('')}</div></section>
     <div class="gsplit">
       <section class="card section"><h3>Punteggi di giornata</h3><div class="bars">${pun.map(([t, v], k) => `<div class="bar"><span class="t${k === 0 ? ' best' : ''}"><i style="width:${((v - minP) / (maxP - minP) * 100).toFixed(1)}%"></i>${esc(t)}</span><span class="num">${fp(v)}</span></div>`).join('')}</div></section>
@@ -307,7 +307,7 @@ function giornataFutura(st, f, gaz = []) {
     <div class="head"><h2>Giornata ${f.n}</h2><p>Stagione ${lbl(st.id)} · ${f.serieA}ª di Serie A · da giocare</p></div>
     ${chipsStagione(st.id, 'giornate')}
     ${chipsGiornate(st, f.n)}
-    ${gaz.filter(a => a.stagione === st.id && a.giornata === f.n).map(a => issueArt(a, 'La Gazzetta Bocchi League')).join('')}
+    ${gaz.filter(a => a.stagione === st.id && a.giornata === f.n).map(a => issueArt(a, 'La Gazzetta di Pos')).join('')}
     <div class="matches">${f.partite.map(p => fixture(st.id, p)).join('')}</div>
     <div class="nav-g">${navBtn(st.id, prev, 'Precedente')}${navBtn(st.id, next, 'Successiva')}</div>
   </div>`;
@@ -423,7 +423,7 @@ V.albo = async () => {
 V.comunicato = async (sid, id) => {
   const c = (await load('bollettino')).find(x => String(x.id) === String(id));
   if (!c) return vuoto('Comunicato non trovato', 'Questo comunicato non esiste.', '<a class="btn" href="#gazzetta">Torna alla Gazzetta</a>');
-  return `<div class="view"><a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta Bocchi League</a>
+  return `<div class="view"><a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta di Pos</a>
     <div style="max-width:760px;margin-top:12px">${decreto(c, false)}</div></div>`;
 };
 
@@ -469,7 +469,7 @@ V.gazzetta = async (sid, n) => {
     ...gaz.map((a, i) => ({ d: a.data, k: i, html: issueArt(a, `G${a.giornata} · ${lbl(a.stagione)} · ${data(a.data)}`) })),
     ...bol.map((c, i) => ({ d: c.data, k: 1000 + i, html: issueCom(c) }))
   ].sort((x, y) => (y.d || '').localeCompare(x.d || '') || x.k - y.k);
-  return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Tutto quello che esce sulla lega, dal più recente.</p></div>${botLega()}
+  return `<div class="view"><div class="head"><h2>La Gazzetta di Pos</h2><p>Tutto quello che esce sulla lega, dal più recente.</p></div>${botLega()}
     <div class="legenda" role="group" aria-label="Filtra per tipo">
       <button type="button" class="tag post" data-filtro="cro" data-d="Dopo la giornata: risultati, voti, sorpassi e le parole dei Mister.">Cronaca</button>
       <button type="button" class="tag pre" data-filtro="pre" data-d="Prima della giornata: le previsioni della redazione e le promesse dei Mister.">Pronostici</button>
@@ -483,7 +483,7 @@ function articolo(a) {
   const prima = st.giornate.find(x => x.n === a.giornata - 1);
   const mov = t => { if (!prima) return ''; const d = prima.classifica.find(r => r.squadra === t).pos - g.classifica.find(r => r.squadra === t).pos; return d > 0 ? '<span style="color:var(--win)">▲</span>' : d < 0 ? '<span style="color:var(--red)">▼</span>' : '<span class="mute">–</span>'; };
   return `<div class="view"><article class="paper">
-    <a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta Bocchi League</a>
+    <a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta di Pos</a>
     <span class="kicker">Giornata ${a.giornata}${g?.serieA ? ` · ${g.serieA}ª di Serie A` : ''}</span>
     <h1 style="font-size:clamp(36px,10vw,60px)">${esc(a.titolo)}</h1>
     <p class="lead">${esc(a.sommario)}</p>
@@ -521,7 +521,7 @@ function pronostici(a) {
   const R = a.rubriche || {};
   const box = (r, k) => r ? `<div class="oracle-box"><span class="k">${k}</span>${r.squadra ? `<b>${esc(r.squadra)}</b>` : ''}<p>${esc(r.testo)}</p></div>` : '';
   return `<div class="view"><article class="paper pre">
-    <a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta Bocchi League</a>
+    <a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta di Pos</a>
     <span class="kicker pre">Pronostici · Giornata ${a.giornata}${f?.serieA ? ` · ${f.serieA}ª di Serie A` : ''}</span>
     <h1 style="font-size:clamp(36px,10vw,60px)">${esc(a.titolo)}</h1>
     <p class="lead">${esc(a.sommario)}</p>
@@ -565,7 +565,7 @@ const tgBtn = (k, t) => CFG.telegram?.[k] ? `<a class="btn tgb" href="https://t.
 const botLega = () => (CFG.telegram?.wiki || CFG.telegram?.stampa) ? `<div class="tg-row">${tgBtn('stampa', '🎙️ Sala Stampa')}${tgBtn('wiki', '📚 Chiedi alla Wiki')}</div>` : '';
 const voce = (h, k, t, d) => `<a class="link" href="#${h}"><span class="lt"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg></span><span>${t}<small>${d}</small></span></span></a>`;
 V.altro = async () => `<div class="view"><div class="head"><h2>Tutta la lega</h2></div><div class="links">
-  ${voce('gazzetta', 'gazzetta', 'La Gazzetta Bocchi League', 'Il racconto di ogni giornata')}
+  ${voce('gazzetta', 'gazzetta', 'La Gazzetta di Pos', 'Il racconto di ogni giornata')}
   ${voce('mister', 'mister', 'I Mister', 'Carriere, titoli e testa a testa')}
   ${voce('albo', 'albo', "Albo d'oro", 'Scudetti, Costruttori e record')}
   ${voce('bollettino', 'bollettino', 'Bollettino della Federazione', 'Comunicati ufficiali')}

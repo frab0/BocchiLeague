@@ -15,7 +15,7 @@ from collections import defaultdict
 MODELLI = os.environ.get("CHIEDI_MODELLI", "openai/gpt-4.1-mini,openai/gpt-4o-mini,meta/Llama-3.3-70B-Instruct").split(",")
 RIGA = re.compile(r"^\s*(\d+)\s*-\s*(.+?)\s*\((.+?)\)\s*:\s*(.+?)\s*$")
 
-ISTRUZIONI = """Sei l'archivista della Gazzetta Bocchi League, un fantacalcio tra sei amici.
+ISTRUZIONI = """Sei l'archivista della Gazzetta di Pos, un fantacalcio tra sei amici.
 Un mister ti scrive una domanda su Telegram: rispondi usando SOLO i dati del DOSSIER che segue.
 
 COSA C'È NEL DOSSIER

@@ -1,4 +1,4 @@
-# Guida della Gazzetta Bocchi League
+# Guida della Gazzetta di Pos
 
 Le regole per scrivere ogni numero della Gazzetta. Chi scrive l'articolo, persona o Claude, le segue sempre.
 Per cambiare tono o regole basta modificare questo file.
