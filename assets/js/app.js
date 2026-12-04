@@ -471,10 +471,10 @@ V.gazzetta = async (sid, n) => {
   ].sort((x, y) => (y.d || '').localeCompare(x.d || '') || x.k - y.k);
   return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Tutto quello che esce sulla lega, dal più recente.</p></div>${botLega()}
     <div class="legenda" role="group" aria-label="Filtra per tipo">
-      <button type="button" data-filtro="cro"><span class="tag post">Cronaca</span><small>Dopo la giornata: risultati, voti, sorpassi e le parole dei Mister.</small></button>
-      <button type="button" data-filtro="pre"><span class="tag pre">Pronostici</span><small>Prima della giornata: le previsioni della redazione e le promesse dei Mister.</small></button>
-      <button type="button" data-filtro="com"><span class="tag com">Comunicato</span><small>Gli atti ufficiali della Presidenza: decisioni, sentenze, indagini.</small></button>
-      <p class="mute">Tocca un tipo per vedere solo quello, toccalo di nuovo per vederli tutti.</p>
+      <button type="button" class="tag post" data-filtro="cro" data-d="Dopo la giornata: risultati, voti, sorpassi e le parole dei Mister.">Cronaca</button>
+      <button type="button" class="tag pre" data-filtro="pre" data-d="Prima della giornata: le previsioni della redazione e le promesse dei Mister.">Pronostici</button>
+      <button type="button" class="tag com" data-filtro="com" data-d="Gli atti ufficiali della Presidenza: decisioni, sentenze, indagini.">Comunicati</button>
+      <small class="leg-d">Tocca un tipo per filtrare</small>
     </div>
     <div class="albo" style="display:grid;gap:8px;max-width:760px">${voci.map(v => v.html).join('')}</div></div>`;
 };
@@ -617,6 +617,7 @@ $app.addEventListener('click', e => {
     albo.dataset.f = nuovo;
     $app.querySelectorAll('[data-filtro]').forEach(x => x.classList.toggle('on', x.dataset.filtro === nuovo));
     $app.querySelector('.legenda').classList.toggle('attivo', !!nuovo);
+    $app.querySelector('.leg-d').textContent = nuovo ? f.dataset.d : 'Tocca un tipo per filtrare';
   }
   const j = e.target.closest('[data-jump]'); if (j) document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
