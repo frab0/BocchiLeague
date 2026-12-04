@@ -41,11 +41,7 @@
   "id": 1,
   "data": "2024-10-02",
   "titolo": "Ineluttabile",
-  "tipo": "citazione",
-  "testo": [
-   "\"Piscitelli si presentò e mi disse 'Buonasera, io sono Diabolik'. E io gli risposi 'Sono l'ispettore Ginko'.\""
-  ],
-  "fonte": "La Ragione Di Stato (@ragionedistato)",
-  "link": "https://twitter.com/ragionedistato/status/1841414304974717087"
+  "tipo": "immagine",
+  "immagine": "assets/img/bollettino-2024-10-02.jpg"
  }
 ]
