@@ -131,7 +131,7 @@ const doc = f => /^https?:/.test(f) ? f : (CFG.docBase || '') + f;
 const isPre = a => a.tipo === 'pronostici';
 const linkArt = a => `#gazzetta-${a.stagione}-${a.giornata}${isPre(a) ? '-pronostici' : ''}`;
 const tagArt = a => isPre(a) ? '<span class="tag pre">Pronostici</span>' : '<span class="tag post">Cronaca</span>';
-const issueCom = c => `<a class="issue com" href="#comunicato-${c.id}"><span class="n">${c.id}</span><span><small><span class="tag com">Comunicato</span>${data(c.data)}</small><h3>${esc(c.titolo)}</h3></span></a>`;
+const issueCom = c => `<a class="issue com" href="#comunicato-${c.id}"><span class="n"><img src="assets/img/logo.jpg" alt=""></span><span><small><span class="tag com">Comunicato</span>${data(c.data)}</small><h3>${esc(c.titolo)}</h3></span></a>`;
 const issueArt = (a, sotto) => `<a class="issue${isPre(a) ? ' pre' : ''}" href="${linkArt(a)}"><span class="n">${a.giornata}</span><span><small>${tagArt(a)}${sotto}</small><h3>${esc(a.titolo)}</h3></span></a>`;
 const navBtn = (sid, n, t) => n != null ? `<a class="btn" href="#giornate-${sid}-${n}">${t}</a>` : `<span class="btn" aria-disabled="true">${t}</span>`;
 const totale = id => CFG.totaleGiornate?.[id] ?? 38;

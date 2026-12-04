@@ -314,3 +314,4 @@ main{display:block;max-width:1080px;margin:0 auto;padding:0 max(4vw,16px) 40px;o
 .issue.com{background:#000;box-shadow:inset 3px 0 0 #fff;border:1px solid var(--line2)}
 .issue.com .n{color:#fff}
 .tag.com{background:#fff;color:#000}
+.issue.com .n img{width:42px;height:42px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;filter:grayscale(1)}
