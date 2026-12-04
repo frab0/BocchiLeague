@@ -306,4 +306,11 @@ main{display:block;max-width:1080px;margin:0 auto;padding:0 max(4vw,16px) 40px;o
 .sb.full.res .s small{font-size:12px;margin:0;align-self:center;text-align:center}
 .sb.full.res .s b{overflow-wrap:normal}
 @media(max-width:370px){.sb.full.res{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)}.sb.full.res .s b{font-size:11.5px}}
-.albo-decree{margin:10px 0}
+/* albo della Gazzetta: righe tutte uguali, barra a sinistra per tipo */
+.issue{min-height:92px;box-shadow:inset 3px 0 0 var(--red)}
+.issue small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.issue h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.issue.pre{box-shadow:inset 3px 0 0 var(--gold)}
+.issue.com{background:#000;box-shadow:inset 3px 0 0 #fff;border:1px solid var(--line2)}
+.issue.com .n{color:#fff}
+.tag.com{background:#fff;color:#000}

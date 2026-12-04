@@ -131,6 +131,7 @@ const doc = f => /^https?:/.test(f) ? f : (CFG.docBase || '') + f;
 const isPre = a => a.tipo === 'pronostici';
 const linkArt = a => `#gazzetta-${a.stagione}-${a.giornata}${isPre(a) ? '-pronostici' : ''}`;
 const tagArt = a => isPre(a) ? '<span class="tag pre">Pronostici</span>' : '<span class="tag post">Cronaca</span>';
+const issueCom = c => `<a class="issue com" href="#comunicato-${c.id}"><span class="n">${c.id}</span><span><small><span class="tag com">Comunicato</span>${data(c.data)}</small><h3>${esc(c.titolo)}</h3></span></a>`;
 const issueArt = (a, sotto) => `<a class="issue${isPre(a) ? ' pre' : ''}" href="${linkArt(a)}"><span class="n">${a.giornata}</span><span><small>${tagArt(a)}${sotto}</small><h3>${esc(a.titolo)}</h3></span></a>`;
 const navBtn = (sid, n, t) => n != null ? `<a class="btn" href="#giornate-${sid}-${n}">${t}</a>` : `<span class="btn" aria-disabled="true">${t}</span>`;
 const totale = id => CFG.totaleGiornate?.[id] ?? 38;
@@ -216,7 +217,7 @@ function decreto(c, short) {
   return `<article class="decree${short ? ' short' : ''}" id="comunicato-${c.id}">
     <header><img src="assets/img/logo.jpg" alt=""><div><div class="ente">Federazione Bocchi League</div><div class="prot">Comunicato ufficiale n. ${c.id} · ${data(c.data)}</div></div></header>
     <h3>${esc(c.titolo)}</h3>${short && c.tipo === 'testo' ? `<p>${md(c.testo[0])}</p>` : corpo}
-    ${short ? `<a href="#bollettino">Leggi il comunicato</a>` : `<div class="firma">Il Presidente federale<b>La Presidenza</b></div>`}
+    ${short ? `<a href="#comunicato-${c.id}">Leggi il comunicato</a>` : `<div class="firma">Il Presidente federale<b>La Presidenza</b></div>`}
   </article>`;
 }
 
@@ -419,6 +420,13 @@ V.albo = async () => {
   </div>`;
 };
 
+V.comunicato = async (sid, id) => {
+  const c = (await load('bollettino')).find(x => String(x.id) === String(id));
+  if (!c) return vuoto('Comunicato non trovato', 'Questo comunicato non esiste.', '<a class="btn" href="#gazzetta">Torna alla Gazzetta</a>');
+  return `<div class="view"><a href="#gazzetta" class="mute" style="text-decoration:none;font-size:14px">← La Gazzetta Bocchi League</a>
+    <div style="max-width:760px;margin-top:12px">${decreto(c, false)}</div></div>`;
+};
+
 V.bollettino = async () => {
   const b = await load('bollettino');
   return `<div class="view"><div class="head"><h2>Bollettino della Federazione</h2><p>Comunicati ufficiali, sentenze e atti della Presidenza, dal più recente.</p></div>
@@ -458,8 +466,8 @@ V.gazzetta = async (sid, n) => {
   // Articoli e comunicati della Presidenza insieme, dal più recente.
   const bol = await load('bollettino');
   const voci = [
-    ...gaz.map((a, i) => ({ d: a.data, k: i, html: issueArt(a, `Giornata ${a.giornata} · ${lbl(a.stagione)} · ${data(a.data)}`) })),
-    ...bol.map((c, i) => ({ d: c.data, k: 1000 + i, html: `<div class="albo-decree">${decreto(c, false)}</div>` }))
+    ...gaz.map((a, i) => ({ d: a.data, k: i, html: issueArt(a, `G${a.giornata} · ${lbl(a.stagione)} · ${data(a.data)}`) })),
+    ...bol.map((c, i) => ({ d: c.data, k: 1000 + i, html: issueCom(c) }))
   ].sort((x, y) => (y.d || '').localeCompare(x.d || '') || x.k - y.k);
   return `<div class="view"><div class="head"><h2>La Gazzetta Bocchi League</h2><p>Prima di ogni giornata i pronostici, dopo il racconto: risultati, sorpassi, record e le parole dei Mister. In mezzo, i comunicati della Presidenza.</p></div>${botLega()}
     <div style="display:grid;gap:8px;max-width:760px">${voci.map(v => v.html).join('')}</div></div>`;
@@ -561,7 +569,7 @@ V.altro = async () => `<div class="view"><div class="head"><h2>Tutta la lega</h2
 </div>${botLega()}</div>`;
 
 /* ---------- router ---------- */
-const TAB = { home: 'home', classifica: 'classifica', giornate: 'giornate', gazzetta: 'gazzetta', mister: 'mister', albo: 'albo', bollettino: 'bollettino' };
+const TAB = { home: 'home', classifica: 'classifica', giornate: 'giornate', gazzetta: 'gazzetta', mister: 'mister', albo: 'albo', bollettino: 'bollettino', comunicato: 'gazzetta' };
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   const [nome, ...rest] = h.split('-');
