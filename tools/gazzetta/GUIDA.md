@@ -150,3 +150,12 @@ da aprire quando si tocca la notifica: se il link non è in fondo, finisce nel t
 
 L'automazione `notifica-telegram.yml` manda il messaggio solo quando l'articolo è davvero online,
 quindi articolo e notifica si possono caricare anche insieme.
+
+## Formazioni schierate (giornata in corso)
+
+Appena inizia una giornata Lorenzo manda gli screenshot delle formazioni di Leghe. Vanno in
+`data/schierate-26-27.json`, senza voti: `{"12": {"Squadra": {"modulo": "4-3-3", "titolari": [["P","Svilar"], ...],
+"panchina": [["P","Gollini"], ...]}}}` (titolari nell'ordine P-D-C-A, panchina nell'ordine di Leghe, 13 giocatori).
+Controllare che i titolari corrispondano al modulo. Il sito le mostra da solo: in home la giornata diventa
+"Giornata N · in corso" con le partite che si aprono al tocco, e nella pagina Giornate. Quando si caricano i
+risultati della giornata, la home torna a mostrare i risultati.

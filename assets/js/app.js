@@ -142,6 +142,8 @@ const V = {};
 V.home = async () => {
   const [boll, gaz] = await Promise.all([load('bollettino'), load('gazzetta')]);
   const curr = S[CFG.stagioneCorrente], last = S[stagioneUltima()];
+  const inCorso = curr.prossime?.[0], sch = inCorso && (await load('schierate-' + curr.id).catch(() => ({})))[inCorso.n];
+  const prossimo = sch ? curr.prossime[1] : curr.prossime?.[0];
   const sc = stagioneCampione(), champ = ALBO[sc];
   const g = last.ultima, rec = records();
   const art = gaz[0];
@@ -164,19 +166,22 @@ V.home = async () => {
     <a class="btn primary${isPre(art) ? ' pre' : ''}" style="justify-self:start" href="${linkArt(art)}">${isPre(art) ? 'Leggi i pronostici' : 'Leggi la Gazzetta'}</a>
   </section>` : ''}
 
-  <section class="section">
+  ${sch ? `<section class="section">
+    <div class="section-head"><h2>Giornata ${inCorso.n} · in corso</h2><a href="#giornate-${curr.id}-${inCorso.n}">Dettaglio giornata</a></div>
+    <div class="matches" id="partite">${inCorso.partite.map((p, k) => fixtureSch(curr.id, p, k)).join('')}</div>
+  </section>` : `<section class="section">
     <div class="section-head"><h2>Risultati · G${g.n}</h2><a href="#giornate-${last.id}-${g.n}">Dettaglio giornata</a></div>
     <div class="matches">${g.partite.map((p, i) => matchCard(last, g, p, i, false)).join('')}</div>
-  </section>
+  </section>`}
 
   ${curr.haDati ? `<section class="section">
     <div class="section-head"><h2>Classifica</h2><a href="#classifica-${curr.id}">Completa</a></div>
     <div class="card" style="padding:8px 8px">${tabella(curr, curr.ultima.classifica, false)}</div>
   </section>` : ''}
 
-  ${curr.prossime?.length ? `<section class="section">
-    <div class="section-head"><h2>Prossimo turno · G${curr.prossime[0].n}</h2><a href="#giornate-${curr.id}-${curr.prossime[0].n}">Calendario</a></div>
-    <div class="matches">${curr.prossime[0].partite.map(p => fixture(curr.id, p)).join('')}</div>
+  ${prossimo ? `<section class="section">
+    <div class="section-head"><h2>Prossimo turno · G${prossimo.n}</h2><a href="#giornate-${curr.id}-${prossimo.n}">Calendario</a></div>
+    <div class="matches">${prossimo.partite.map(p => fixture(curr.id, p)).join('')}</div>
   </section>` : ''}
 
   <section class="card champ" aria-label="Campione in carica">
@@ -273,7 +278,7 @@ V.giornate = async (sid, n) => {
     ${vuoto(`Giornate ${lbl(sid)} in arrivo`, sid === CFG.stagioneCorrente ? 'Risultati, formazioni e punteggi compariranno qui con il primo aggiornamento.' : 'Per questa stagione abbiamo solo la classifica finale.', `<a class="btn" href="#classifica-${sid}">Vai alla classifica</a>`)}</div>`;
   const gaz = await load('gazzetta');
   const fut = (st.prossime || []).find(x => x.n === +n);
-  if (fut) return giornataFutura(st, fut, gaz);
+  if (fut) return giornataFutura(st, fut, gaz, (await load('schierate-' + sid).catch(() => ({})))[fut.n]);
   const G = st.giornate;
   const g = G.find(x => x.n === +n) || st.ultima;
   const i = G.indexOf(g);
@@ -301,21 +306,41 @@ function chipsGiornate(st, att) {
 }
 const fixture = (sid, p) => `<article class="match"><span class="sb"><span class="s">${badge(p.casa, sid, 30)}<b>${esc(sigla(p.casa))}</b></span><span class="x vs">VS</span><span class="s r">${badge(p.trasferta, sid, 30)}<b>${esc(sigla(p.trasferta))}</b></span></span><span class="names"><span>${esc(p.casa)}</span><span>${esc(p.trasferta)}</span></span></article>`;
 const teamCellInner = (team, sid) => `<span><b>${esc(team)}</b><small>${esc(mister(sid, team))}</small></span>`;
-function giornataFutura(st, f, gaz = []) {
+// Formazioni schierate prima della giornata (senza voti): titolari col modulo e panchina in ordine.
+function schierata(x) {
+  if (!x) return '<p class="mute">Formazione non ancora arrivata</p>';
+  const row = ([r, n]) => `<div class="pl"><span class="r ${r}">${r}</span><span class="n">${esc(n)}</span></div>`;
+  return `<div class="bench" style="margin-top:0">Titolari · ${esc(x.modulo)}</div>${x.titolari.map(row).join('')}<div class="bench">Panchina</div>${x.panchina.map(row).join('')}`;
+}
+const fixtureSch = (sid, p, k) => `<article class="match" data-i="${k}"><button type="button" class="hit" aria-expanded="false"><span class="sb"><span class="s">${badge(p.casa, sid, 30)}<b>${esc(sigla(p.casa))}</b></span><span class="x vs">VS</span><span class="s r">${badge(p.trasferta, sid, 30)}<b>${esc(sigla(p.trasferta))}</b></span></span><span class="names"><span>${esc(p.casa)}</span><span>${esc(p.trasferta)}</span></span></button><span class="more">Tocca per le formazioni schierate</span></article>`;
+function giornataFutura(st, f, gaz = [], sch = null) {
   const i = st.prossime.indexOf(f), prev = i ? st.prossime[i - 1].n : st.ultima?.n, next = st.prossime[i + 1]?.n;
   return `<div class="view">
-    <div class="head"><h2>Giornata ${f.n}</h2><p>Stagione ${lbl(st.id)} · ${f.serieA}ª di Serie A · da giocare</p></div>
+    <div class="head"><h2>Giornata ${f.n}</h2><p>Stagione ${lbl(st.id)} · ${f.serieA}ª di Serie A · ${sch ? 'in corso' : 'da giocare'}</p></div>
     ${chipsStagione(st.id, 'giornate')}
     ${chipsGiornate(st, f.n)}
     ${gaz.filter(a => a.stagione === st.id && a.giornata === f.n).map(a => issueArt(a, 'La Gazzetta di Pos')).join('')}
-    <div class="matches">${f.partite.map(p => fixture(st.id, p)).join('')}</div>
+    ${sch ? '<p class="mute" style="font-size:13px;margin:0 0 8px">Formazioni schierate per questa giornata. I voti arrivano a giornata finita.</p>' : ''}
+    <div class="matches" id="partite">${f.partite.map((p, k) => sch ? fixtureSch(st.id, p, k) : fixture(st.id, p)).join('')}</div>
     <div class="nav-g">${navBtn(st.id, prev, 'Precedente')}${navBtn(st.id, next, 'Successiva')}</div>
   </div>`;
+}
+function attivaSchierate(st, fut) {
+  document.getElementById('partite')?.addEventListener('click', async e => {
+    const art = e.target.closest('.match'); if (!art || !art.querySelector('.hit')) return;
+    const btn = art.querySelector('button'), open = art.querySelector('.lineups');
+    if (open) { open.remove(); btn.setAttribute('aria-expanded', 'false'); art.querySelector('.more').textContent = 'Tocca per le formazioni schierate'; return; }
+    const sch = (await load('schierate-' + st.id).catch(() => ({})))[fut.n] || {}, p = fut.partite[art.dataset.i];
+    art.insertAdjacentHTML('beforeend', `<div class="lineups"><div class="lineup">${schierata(sch[p.casa])}</div><div class="lineup">${schierata(sch[p.trasferta])}</div></div>`);
+    btn.setAttribute('aria-expanded', 'true'); art.querySelector('.more').textContent = 'Chiudi';
+  });
 }
 function dopoGiornate(sid, n) {
   document.querySelector('#gchips .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const st = S[sid || stagioneUltima()];
   if (!st?.haDati || !CFG.formazioni?.includes(st.id)) return;
+  const fut = (st.prossime || []).find(x => x.n === +n);
+  if (fut) { attivaSchierate(st, fut); return; }
   const g = st.giornate.find(x => x.n === +n) || st.ultima;
   document.getElementById('partite')?.addEventListener('click', async e => {
     const art = e.target.closest('.match'); if (!art) return;
@@ -598,6 +623,7 @@ async function route() {
   window.scrollTo(0, 0);
   if (view === 'classifica' && S[sid || stagioneUltima()]?.haDati) disegnaBump(S[sid || stagioneUltima()], extra === 'costruttori');
   if (view === 'giornate') dopoGiornate(sid, extra);
+  if (view === 'home') { const c = S[CFG.stagioneCorrente]; if (c?.prossime?.[0]) attivaSchierate(c, c.prossime[0]); }
 }
 async function condividi(url, nome) {
   try {
