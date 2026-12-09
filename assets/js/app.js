@@ -27,6 +27,8 @@ async function boot() {
 function prepara(st) {
   const G = st.giornate;
   st.haDati = G.length > 0;
+  for (const g of G) if (!g.classificaPunti?.length && g.classifica?.length)
+    g.classificaPunti = [...g.classifica].sort((a, b) => b.fp - a.fp).map((r, i) => ({ pos: i + 1, squadra: r.squadra, fp: r.fp }));
   st.ultima = G.at(-1);
   st.finale = st.haDati ? st.ultima.classifica : (st.finale?.classifica || []);
   st.finalePunti = st.haDati ? st.ultima.classificaPunti
@@ -147,9 +149,8 @@ V.home = async () => {
   const sc = stagioneCampione(), champ = ALBO[sc];
   const g = last.ultima, rec = records();
   const art = gaz[0];
-  const rose = curr.rose.andata || {};
-  const spesa = Object.entries(rose).map(([t, l]) => [t, l.reduce((s, x) => s + x.costo, 0)]).sort((a, b) => b[1] - a[1]);
-  const maxS = Math.max(...spesa.map(x => x[1]), 1);
+  const costr = curr.haDati ? curr.finalePunti : [];
+  const maxC = Math.max(...costr.map(r => r.fp), 1);
   return `<div class="view">
   <section class="hero">
     <picture><source media="(min-width: 700px)" srcset="assets/img/collage-largo.jpg"><img src="assets/img/collage-alto.jpg" alt="" fetchpriority="high"></picture>
@@ -199,10 +200,10 @@ V.home = async () => {
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head"><h2>Il mercato ${lbl(curr.id)}</h2><a href="#rose-${curr.id}">Rose</a></div>
-    <div class="card"><div class="bars">${spesa.map(([t, s], i) => `<div class="bar"><span class="t${i === 0 ? ' best' : ''}"><i style="width:${(s / maxS * 100).toFixed(1)}%"></i>${esc(t)}</span><span class="num">${s}</span></div>`).join('')}</div><p class="mute" style="margin-top:10px;font-size:14px">Valore d'acquisto delle rose attuali, scambi compresi.</p></div>
-  </section>
+  ${costr.length ? `<section class="section">
+    <div class="section-head"><h2>Classifica Costruttori</h2><a href="#classifica-${curr.id}-costruttori">Completa</a></div>
+    <div class="card"><div class="bars">${costr.map((r, i) => `<div class="bar"><span class="t${i === 0 ? ' best' : ''}"><i style="width:${(r.fp / maxC * 100).toFixed(1)}%"></i>${esc(r.squadra)}</span><span class="num">${fp(r.fp)}</span></div>`).join('')}</div><p class="mute" style="margin-top:10px;font-size:14px">Fantapunti totali, aggiornati alla giornata ${curr.ultima.n}.</p></div>
+  </section>` : ''}
   </div>`;
 };
 const statTile = (big, l, who) => `<div class="stat"><span class="big">${big}</span><span class="lbl">${esc(l)}</span><span class="who">${esc(who)}</span></div>`;
