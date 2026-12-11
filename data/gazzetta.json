@@ -1,5 +1,148 @@
 [
  {
+  "tipo": "pronostici",
+  "stagione": "26-27",
+  "giornata": 13,
+  "data": "2026-12-11",
+  "titolo": "\"Culo seriale, complimenti a me\"",
+  "sommario": "gpepss mette le mani avanti: se vince anche senza Varela, non è fortuna ma metodo. La capolista Roggerdam si dà già per sconfitta, Nico Pus si dice terrorizzato, e Pistolero rimanda il processo al «dinosauro» frab ad altre sedi, giurando che Papa Leone sta benissimo.",
+  "pezzi": [
+   {
+    "partita": 0,
+    "pronostico": "2-1",
+    "titolo": "Kefir, terrorizzati da un dubbio",
+    "testo": [
+     "Il Kefir arriva con quattro risultati utili di fila e la solita infermeria: Carlos Augusto fuori, Bastoni da valutare, Chukwueze fermo per mesi. Nico Pus confessa che il dubbio su Thuram non lo preoccupa: lo terrorizza. Dal dischetto concede una seconda possibilità a «Mc fratm» e «Bobby», cioè McTominay e Malen. Affidarsi al buon senso altrui: la strategia più rischiosa del campionato.",
+     "La Roggerdam è prima con 24 punti ma rischia di perdere Thuram, otto gol in undici, oltre a Rabiot e Neres. simobers ha vinto entrambe le sfide di quest'anno e si presenta da sfavorito: non si vince, si cerca di non perdere. Ramos resta titolare dopo una settimana di voci di cessione, perché affronta il Napoli, «la squadra peggiore della Serie A», parola di tifoso. E Malen, che ha appena sbagliato un rigore, per lui è «una sentenza»."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "Nico Pus",
+      "testo": "Thuram in dubbio non ci preoccupa, ci terrorizza. Bers ha una rosa molto ampia e questo sarà sicuramente a suo favore.",
+      "dopo": 0
+     },
+     {
+      "mister": "Nico Pus",
+      "testo": "Gli infortuni ci hanno tormentato questa stagione, gli errori sono la cosa peggiore. Mc fratm e Bobby avranno entrambi una seconda possibilità: c'è speranza nel loro buon senso.",
+      "dopo": 0
+     },
+     {
+      "mister": "simobers",
+      "testo": "Probabilmente non la butta dentro nessuno, infatti il Kefir vincerà tranquillamente. Ramos è stato oggetto di discussione in società, in settimana si è valutata anche la possibilità di cederlo. Per questa giornata, però, rimane titolare, visto che giocherà contro la squadra peggiore della Serie A, ovvero il Napoli.",
+      "dopo": 1
+     },
+     {
+      "mister": "simobers",
+      "testo": "Domani non si vince, si cerca di non perdere. Il Kefir ha un asso nella manica che è Malen, una sentenza; io invece ho Pellegrino e Ramos.",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 1,
+    "pronostico": "3-1",
+    "titolo": "OverPerformers, il culo seriale",
+    "testo": [
+     "L'OverPerformers è secondo, a un punto dalla vetta, e riceve l'ultima in classifica. Kessiè è in dubbio per la schiena, Varela ha un problemino in allenamento ma dovrebbe esserci. gpepss non piange: se vince anche senza il suo bomber, otto gol in otto partite, rivendica il «culo seriale» come un merito. A chi gli ricorda lo storico risponde che il padrone è chi vince.",
+     "Il Betlemme non vince da sette giornate, ha perso Wesley fino al 2027 e Nzola per tre turni. Contro gpepss, però, la storia sorride: nove vittorie su diciassette, cinque proprio in casa sua. Yara annuncia un weekend di esperimenti e turnover, per tenere i migliori nelle partite più abbordabili: questa, evidentemente, non lo è. Niente ceri, è ateo: solo sangue freddo, in attesa del primo febbraio."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "gpepss",
+      "testo": "Se Varela c'ha un problemino, si gestisce, non si piange. E se vinco senza di lui, cosa direte? Che è sempre culo? Allora è culo seriale, complimenti a me.",
+      "dopo": 0
+     },
+     {
+      "mister": "gpepss",
+      "testo": "Il padrone? Chi vince. Chi ha bisogno del passato per sentirsi grande parli pure, noi pensiamo alla partita di questo weekend.",
+      "dopo": 0
+     },
+     {
+      "mister": "Yara Gambirasio",
+      "testo": "Sarà un weekend di esperimenti, faremo delle rotazioni, un po' di turnover per avere in campo i migliori nelle partite più abbordabili. Troppi infortuni.",
+      "dopo": 1
+     },
+     {
+      "mister": "Yara Gambirasio",
+      "testo": "Sono ateo. Nessun cero, nessuna preghiera. Non ci sono schemi e dogmi, solo il sangue freddo e chi si fa prendere dal panico. Attendiamo il 1° febbraio ardentemente.",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 2,
+    "pronostico": "3-0",
+    "titolo": "Franciscum, il campo contro il dinosauro",
+    "testo": [
+     "Il CortoMuso riceve il Franciscum a una settimana dal comunicato su Mr. Romano. frab, stavolta, non commenta: gli hanno detto che le sue dichiarazioni sono «una frigna continua». Ricorda però cosa ha combinato il mister avversario a padel, e avverte: è la sua settimana, non c'è scampo. Ha vinto 4-0 e 5-0 le due sfide di quest'anno, ma resta senza Kolo Muani, squalificato in campionato e a segno giovedì in Europa League, dove a frab non serve. Di lui, dice, basta parlare.",
+     "Pistolero non risponde con un comunicato: il campo dice sempre la verità. Della gestione della lega da parte del «dinosauro» frab, il «nostro Ulivieri», si discuterà in altre sedi. Senza Calhanoglu, Raspadori e Kean, il mister va a memoria perché la Wiki, dice, è truccata, e non prevede miracoli. Papa Leone, assicura, gode di piena salute."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "frab",
+      "testo": "Nessun commento, dato che mi dicono \"le tue dichiarazioni sono una frigna continua\". Non commenterò, abbiamo visto tutti cosa ha fatto al padel il mister. È la sua settimana, NON C'È SCAMPO, non vince da troppo tempo.",
+      "dopo": 0
+     },
+     {
+      "mister": "frab",
+      "testo": "Ora basta, non parliamo più di Kolo, lasciamolo lavorare.",
+      "dopo": 0
+     },
+     {
+      "mister": "Pistolero",
+      "testo": "Il campo dice sempre la verità. I ragazzi non devono lasciarsi influenzare da questioni extra-campo. Avremo altre sedi dove discutere della gestione di questa lega da parte del dinosauro Frab. Lui è il nostro Ulivieri.",
+      "dopo": 1
+     },
+     {
+      "mister": "Pistolero",
+      "testo": "Per me contro di lui è sempre stato uno stillicidio. Non credo che le cose cambieranno questo fine settimana vista le difficoltà varie che stiamo attraversando. Leone gode di piena salute, vireremo su altri obiettivi. Nessuno può stare tranquillo.",
+      "dopo": 1
+     }
+    ]
+   }
+  ],
+  "rubriche": {},
+  "chiusura": {
+   "titolo": "Appuntamento al dopo-partita",
+   "testo": "Si è cominciato stasera con Udinese-Frosinone, si chiude lunedì con Juventus-Monza. Martedì la cronaca, e qualcuno dovrà spiegare la formazione."
+  },
+  "precedenti": [
+   {
+    "partita": 0,
+    "vc": 2,
+    "n": 4,
+    "vt": 10,
+    "gol": "25-34",
+    "note": [
+     "Nico Pus ha battuto simobers solo due volte, entrambe nel 2025/26: 4-0 e 3-0.",
+     "Quest'anno simobers le ha vinte tutte e due, 4-3 e 2-1."
+    ]
+   },
+   {
+    "partita": 1,
+    "vc": 6,
+    "n": 2,
+    "vt": 9,
+    "gol": "26-36",
+    "note": [
+     "Contro gpepss Yara è in vantaggio: nove vittorie a sei.",
+     "Cinque delle sue nove vittorie sono arrivate in casa di gpepss, dove si gioca anche stavolta."
+    ]
+   },
+   {
+    "partita": 2,
+    "vc": 8,
+    "n": 3,
+    "vt": 5,
+    "gol": "47-36",
+    "note": [
+     "Pistolero dice di andare a memoria perché la Wiki è truccata. I dati: cinque vittorie su sedici, compreso un 6-1 nel 2025/26.",
+     "Quest'anno però frab ha vinto 4-0 e 5-0."
+    ]
+   }
+  ]
+ },
+ {
   "stagione": "26-27",
   "giornata": 12,
   "data": "2026-12-08",
