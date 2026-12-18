@@ -1,5 +1,138 @@
 [
  {
+  "tipo": "pronostici",
+  "stagione": "26-27",
+  "giornata": 14,
+  "data": "2026-12-18",
+  "titolo": "\"Il favorito è quello che vince l'anno prima\"",
+  "sommario": "gpepss, primo in classifica e ultimo la stagione scorsa, indica come favorito il Franciscum campione in carica, che ha segnato un gol in sei giornate. frab giura che i rigori contro il Napoli li hanno sbagliati apposta, simobers scommette sulla propria uscita dalla corsa scudetto, il Betlemme blinda Samardzic e non svela chi saluta a gennaio.",
+  "pezzi": [
+   {
+    "partita": 0,
+    "pronostico": "2-2",
+    "titolo": "CortoMuso, il complotto dei rigori",
+    "testo": [
+     "La Roggerdam è seconda a pari punti con la capolista, ma ha rallentato: 66 e 61,5 nelle ultime due, con la sconfitta sul campo del Kefir. simobers assicura di aver «sia schierato la mia formazione sia depositato le scommesse al centro sisal», ma non parla: «il presidente potrebbe usarle a proprio vantaggio». E si gufa da solo, come da tradizione: De Gea, dopo l'uscita del Napoli dalla Coppa, «firmerà anche la rimonta di frab e la conseguente mia uscita dalla corsa scudetto». Quest'anno contro il CortoMuso ha vinto 4-0 e pareggiato 2-2.",
+     "Il CortoMuso arriva dal 4-0 al Franciscum e dai 78 punti della settimana scorsa. Su Kolo Muani, di ritorno dalla squalifica, frab chiude la porta: «NON dico niente sulla formazione». Sui rigori di Coppa Italia, invece, ha una tesi precisa: «Non è De Gea che ha parato i rigori», sono quelli che «vogliono far saltare Max» che «li hanno sbagliati appositamente». Il complottismo, per ora, è l'unico modulo dichiarato."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "simobers",
+      "testo": "Ho sia schierato la mia formazione sia depositato le scommesse al centro sisal. purtroppo però non posso rilasciare informazioni riguardo la partita perchè il presidente potrebbe usarle a proprio vantaggio.",
+      "dopo": 0
+     },
+     {
+      "mister": "simobers",
+      "testo": "De Gea ha già messo la firma sull'uscita del napoli dalla coppa italia, quindi direi che è un segno del destino che firmerà anche la rimonta di frab e la conseguente mia uscita dalla corsa scudetto. Depositerò adeguate scommesse anche su di lui alla sisal, la fiorentina tornerà magicamente a fare porta inviolata contro di me, è matematico.",
+      "dopo": 0
+     },
+     {
+      "mister": "frab",
+      "testo": "Ma quanto ti ha pagato quel terrone per farmi queste domande, NON dico niente sulla formazione",
+      "dopo": 1
+     },
+     {
+      "mister": "frab",
+      "testo": "Non è De Gea che ha parato i rigori, sono quei figli di puttana che vogliono far saltare Max che li hanno sbagliati appositamente, morite",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 1,
+    "pronostico": "3-0",
+    "titolo": "Franciscum, un gol in sei giornate",
+    "testo": [
+     "L'OverPerformers è primo per fantapunti e viene da due pareggi. gpepss giura: «Non sottovaluto nessuno in questa lega», il Franciscum «è in un periodo no e di conseguenza ha voglia di rivalsa». E indica il favorito: «Il favorito è quello che vince l'anno prima». Lo dice chi l'anno prima è arrivato ultimo. Su Mastantuono «non lascio dichiarazioni», però annuncia la formazione intera: «Muric, Nuno, Voijvoda, Bisseck, Nico, Masta, Frank, Lauti, Gustavo e Daniel». Pretattica fino a prova contraria.",
+     "Il Franciscum ha perso cinque delle ultime sei e in quelle sei ha segnato un gol. Pistolero si arrende in partenza, «Questa partita è per noi proibitiva», e la gira in un esame per l'avversario: «una prova di maturità per mister Pepaj», perché «i campionati si vincono battendo le piccole». In porta, tra Svilar e Skorupski, promette «una sorpresa»: «Le stiamo provando tutte». Si vede. Negli scontri dal 2024/25 Pistolero è avanti, sei vittorie a quattro, ma quest'anno ha raccolto un 3-3 e uno 0-3. Lo scudetto, più che difenderlo, lo sta restituendo a rate."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "gpepss",
+      "testo": "Non sottovaluto nessuno in questa lega, il franciscum è in un periodo no e di conseguenza ha voglia di rivalsa. Non devo ricordare a nessuno che sono i campioni in carica no?! Il favorito è quello che vince l'anno prima. Ci fa piacere vedere che Skorupski stia performando bene durante questo prestito, riguardo Mastantuono non lascio dichiarazioni.",
+      "dopo": 0
+     },
+     {
+      "mister": "gpepss",
+      "testo": "Volete sapere chi gioca? Ve lo dico; questo weekend giocheranno Muric, Nuno, Voijvoda, Bisseck, Nico, Masta, Frank, Lauti, Gustavo e Daniel",
+      "dopo": 0
+     },
+     {
+      "mister": "Pistolero",
+      "testo": "Questa partita è per noi proibitiva ma è comunque una prova di maturità per mister Pepaj. Perché i mister forti dicono che i campionati si vincono battendo le piccole e che queste non devono essere sottovalutate. Vediamo se Pepaj sarà pronto sotto questo punto di vista come lo è stato il mister della scorsa giornata",
+      "dopo": 1
+     },
+     {
+      "mister": "Pistolero",
+      "testo": "In porta ci sarà una sorpresa. Le stiamo provando tutte",
+      "dopo": 1
+     }
+    ]
+   },
+   {
+    "partita": 2,
+    "pronostico": "1-2",
+    "titolo": "Betlemme, Samardzic e poco altro",
+    "testo": [
+     "Il Betlemme non vince da sei giornate ed è penultimo. Yara blinda Samardzic: «È un ragazzo formidabile e va fatto giocare». E sull'Atalanta è sicuro: «non farà risultato utile contro il Napoli». Sul mercato non scopre le carte: «A frab piacerebbe sapere moltissimo quali giocatori svincolerò», visto che da due settimane sta «facendo i conti al lumicino».",
+     "Il Kefir è quarto, a due punti dal podio, con una sola sconfitta nelle ultime sei. Dal 2024/25 Nico Pus conduce nove vittorie a sei, ma quest'anno è uno pari: 1-0 Betlemme e 3-2 Kefir."
+    ],
+    "dichiarazioni": [
+     {
+      "mister": "Yara Gambirasio",
+      "testo": "È un ragazzo formidabile e va fatto giocare. Tuttavia sono certo che l'Atalanta non farà risultato utile contro il Napoli, visto che Frab sostiene che Allegri sia intoccabile quindi sicuramente batterá i bergamaschi",
+      "dopo": 0
+     },
+     {
+      "mister": "Yara Gambirasio",
+      "testo": "A frab piacerebbe sapere moltissimo quali giocatori svincolerò. Da 2 settimane sta facendo i conti al lumicino per arrivare all'asta già certo dei crediti dei suoi avversari.",
+      "dopo": 0
+     }
+    ]
+   }
+  ],
+  "rubriche": {},
+  "chiusura": {
+   "titolo": "Appuntamento al dopo-partita",
+   "testo": "Si è cominciato stasera con Frosinone-Lazio, si chiude domenica con Atalanta-Napoli. Lunedì la cronaca, e il Franciscum dovrà spiegare dove ha messo i gol."
+  },
+  "precedenti": [
+   {
+    "partita": 0,
+    "vc": 7,
+    "n": 4,
+    "vt": 6,
+    "gol": "32-35",
+    "note": [
+     "frab segna di più ma vince di meno: 35 gol contro 32, sei vittorie contro sette.",
+     "Quest'anno simobers non ha ancora perso: 4-0 e 2-2."
+    ]
+   },
+   {
+    "partita": 1,
+    "vc": 4,
+    "n": 6,
+    "vt": 6,
+    "gol": "33-30",
+    "note": [
+     "Pistolero è avanti sei vittorie a quattro, ma l'ultima sfida l'ha persa 0-3 in casa.",
+     "Sei pareggi in sedici sfide: tra i due, il risultato più frequente è il pari."
+    ]
+   },
+   {
+    "partita": 2,
+    "vc": 6,
+    "n": 2,
+    "vt": 9,
+    "gol": "29-33",
+    "note": [
+     "Nico Pus ha vinto nove sfide su diciassette.",
+     "Due volte il Kefir ne ha fatti cinque in casa del Betlemme, entrambe nel 2025/26."
+    ]
+   }
+  ]
+ },
+ {
   "stagione": "26-27",
   "giornata": 13,
   "data": "2026-12-15",
